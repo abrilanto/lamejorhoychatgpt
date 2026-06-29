@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Consulta las tres IA mejor posicionadas en cada categoría de la clasificación oficial de Arena." />
+  <meta name="theme-color" content="#9b4d32" />
+  <title>Pulso IA · Top 3 Arena</title>
+  <style>
+    :root {
+      --bg: #fbf4e9;
+      --bg-soft: #fffaf3;
+      --surface: rgba(255, 252, 246, 0.94);
+      --surface-strong: #fffdf9;
+      --ink: #35251f;
+      --muted: #715d53;
+      --line: #e8d3c0;
+      --terracotta: #9b4d32;
+      --terracotta-dark: #71331f;
+      --amber: #d99a3d;
+      --gold-soft: #f3dfad;
+      --sage: #65765c;
+      --success: #3f6b50;
+      --warning: #9a6118;
+      --danger: #8e3b32;
+      --shadow: 0 16px 42px rgba(89, 50, 32, 0.12);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 5%, rgba(217, 154, 61, 0.20), transparent 28rem),
+        radial-gradient(circle at 94% 16%, rgba(155, 77, 50, 0.15), transparent 26rem),
+        linear-gradient(180deg, #fff9ef 0%, var(--bg) 42%, #f7ede1 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    button, select, input { font: inherit; }
+
+    a { color: var(--terracotta-dark); }
+
+    .shell {
+      width: min(1220px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 54px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(30px, 6vw, 68px);
+      border: 1px solid rgba(155, 77, 50, 0.18);
+      border-radius: 30px;
+      background:
+        linear-gradient(135deg, rgba(255, 253, 248, 0.98), rgba(249, 230, 204, 0.92)),
+        var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      right: -84px;
+      bottom: -112px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, rgba(217, 154, 61, 0.36), rgba(155, 77, 50, 0.12));
+      filter: blur(2px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 14px;
+      padding: 7px 12px;
+      border: 1px solid rgba(155, 77, 50, 0.24);
+      border-radius: 999px;
+      color: var(--terracotta-dark);
+      background: rgba(255, 250, 241, 0.82);
+      font-size: 0.79rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 0 5px rgba(217, 154, 61, 0.16);
+    }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.4rem, 7vw, 5.5rem);
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+      color: var(--terracotta-dark);
+    }
+
+    .subtitle {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 22px 0 0;
+      color: #5e463b;
+      font-size: clamp(1.05rem, 2.3vw, 1.38rem);
+    }
+
+    .soundbite {
+      color: var(--terracotta);
+      font-weight: 800;
+    }
+
+    .control-panel {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(260px, 1.3fr) minmax(180px, 0.9fr) auto;
+      gap: 14px;
+      align-items: end;
+      margin-top: 34px;
+      padding: 18px;
+      border: 1px solid rgba(155, 77, 50, 0.16);
+      border-radius: 20px;
+      background: rgba(255, 253, 248, 0.82);
+      backdrop-filter: blur(12px);
+    }
+
+    .field { display: grid; gap: 7px; }
+
+    label {
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    select, input[type="search"] {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 42px 11px 13px;
+      border: 1px solid #d9bdab;
+      border-radius: 13px;
+      outline: none;
+      color: var(--ink);
+      background: var(--surface-strong);
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    select:focus, input[type="search"]:focus {
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 4px rgba(155, 77, 50, 0.13);
+    }
+
+    .primary-btn, .secondary-btn {
+      min-height: 48px;
+      border: 0;
+      border-radius: 13px;
+      cursor: pointer;
+      font-weight: 850;
+      transition: transform 150ms ease, box-shadow 150ms ease, opacity 150ms ease;
+    }
+
+    .primary-btn {
+      padding: 12px 22px;
+      color: #fffaf4;
+      background: linear-gradient(135deg, var(--terracotta), var(--terracotta-dark));
+      box-shadow: 0 10px 22px rgba(113, 51, 31, 0.22);
+    }
+
+    .secondary-btn {
+      padding: 10px 15px;
+      color: var(--terracotta-dark);
+      background: #f5e4d5;
+      border: 1px solid #e2c3ae;
+    }
+
+    .primary-btn:hover, .secondary-btn:hover { transform: translateY(-1px); }
+    .primary-btn:disabled { cursor: wait; opacity: 0.65; transform: none; }
+
+    .status-panel {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 15px;
+      align-items: center;
+      margin: 22px 0 18px;
+      padding: 17px 19px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: 0 8px 24px rgba(89, 50, 32, 0.07);
+    }
+
+    .status-indicator {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 0 6px rgba(217, 154, 61, 0.15);
+    }
+
+    .status-indicator.live {
+      background: var(--success);
+      box-shadow: 0 0 0 6px rgba(63, 107, 80, 0.14);
+    }
+
+    .status-indicator.cache {
+      background: var(--warning);
+      box-shadow: 0 0 0 6px rgba(154, 97, 24, 0.14);
+    }
+
+    .status-indicator.error {
+      background: var(--danger);
+      box-shadow: 0 0 0 6px rgba(142, 59, 50, 0.14);
+    }
+
+    .status-title { margin: 0; font-weight: 900; }
+    .status-copy { margin: 3px 0 0; color: var(--muted); font-size: 0.92rem; }
+
+    .dates {
+      display: grid;
+      gap: 3px;
+      text-align: right;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .dates strong { color: var(--ink); }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      margin: 20px 0;
+    }
+
+    .toolbar-actions { display: flex; gap: 9px; flex-wrap: wrap; }
+
+    .summary {
+      margin: 8px 0 18px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+
+    .category-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 12px 30px rgba(89, 50, 32, 0.09);
+    }
+
+    .category-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(135deg, #fff9ef, #f6e1cd);
+    }
+
+    .category-head h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      color: var(--terracotta-dark);
+    }
+
+    .category-count {
+      flex: 0 0 auto;
+      padding: 5px 9px;
+      border-radius: 999px;
+      color: var(--terracotta-dark);
+      background: rgba(255, 253, 248, 0.75);
+      font-size: 0.76rem;
+      font-weight: 850;
+    }
+
+    .model-list { display: grid; }
+
+    .model-row {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: 13px;
+      padding: 17px 19px;
+      border-bottom: 1px solid #efe0d3;
+    }
+
+    .model-row:last-child { border-bottom: 0; }
+
+    .rank-badge {
+      display: grid;
+      place-items: center;
+      align-self: start;
+      width: 45px;
+      height: 45px;
+      border-radius: 15px;
+      font-size: 1.15rem;
+      font-weight: 950;
+      color: #5a351d;
+      background: var(--gold-soft);
+      border: 1px solid rgba(154, 97, 24, 0.18);
+    }
+
+    .rank-2 { background: #ebe5df; color: #514842; }
+    .rank-3 { background: #ead0ba; color: #704426; }
+
+    .model-name {
+      margin: 0;
+      overflow-wrap: anywhere;
+      font-size: 1.03rem;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .model-org {
+      margin: 3px 0 10px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-transform: capitalize;
+    }
+
+    .metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .metric {
+      padding: 5px 8px;
+      border: 1px solid #ead6c4;
+      border-radius: 9px;
+      color: #5b473d;
+      background: #fffaf4;
+      font-size: 0.76rem;
+      font-weight: 750;
+    }
+
+    .empty-state, .loading-state {
+      grid-column: 1 / -1;
+      padding: 42px 24px;
+      border: 1px dashed #d8b9a5;
+      border-radius: var(--radius);
+      text-align: center;
+      color: var(--muted);
+      background: rgba(255, 252, 246, 0.72);
+    }
+
+    .loader {
+      width: 34px;
+      height: 34px;
+      margin: 0 auto 12px;
+      border: 4px solid #ecd8c7;
+      border-top-color: var(--terracotta);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .footnote {
+      margin-top: 28px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      color: var(--muted);
+      background: rgba(255, 252, 246, 0.74);
+      font-size: 0.88rem;
+    }
+
+    .footnote strong { color: var(--ink); }
+
+    footer {
+      margin-top: 22px;
+      text-align: center;
+      color: #806b61;
+      font-size: 0.8rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 780px) {
+      .shell { width: min(100% - 20px, 1220px); padding-top: 10px; }
+      .hero { padding: 28px 20px; border-radius: 24px; }
+      .control-panel { grid-template-columns: 1fr; }
+      .status-panel { grid-template-columns: auto 1fr; }
+      .dates { grid-column: 1 / -1; text-align: left; padding-left: 28px; }
+      .toolbar { grid-template-columns: 1fr; }
+      .toolbar-actions { width: 100%; }
+      .secondary-btn { flex: 1; }
+      .results-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.001ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Observatorio de modelos</div>
+      <h1 id="page-title">Pulso IA</h1>
+      <p class="subtitle">
+        Las tres inteligencias artificiales mejor posicionadas en cada categoría de Arena.
+        <span class="soundbite">El ranking cambia; la señal queda a tu alcance.</span>
+      </p>
+
+      <div class="control-panel">
+        <div class="field">
+          <label for="arenaSelect">Arena o modalidad</label>
+          <select id="arenaSelect">
+            <optgroup label="Conversación y análisis">
+              <option value="text_style_control" selected>Texto · con control de estilo</option>
+              <option value="text">Texto · clasificación original</option>
+              <option value="vision_style_control">Visión · con control de estilo</option>
+              <option value="vision">Visión · clasificación original</option>
+              <option value="search_style_control">Búsqueda web · con control de estilo</option>
+              <option value="search">Búsqueda web · clasificación original</option>
+              <option value="document_style_control">Documentos · con control de estilo</option>
+              <option value="document">Documentos · clasificación original</option>
+            </optgroup>
+            <optgroup label="Código, imagen y video">
+              <option value="webdev">Desarrollo web / código</option>
+              <option value="text_to_image">Texto a imagen</option>
+              <option value="image_edit">Edición de imágenes</option>
+              <option value="text_to_video">Texto a video</option>
+              <option value="image_to_video">Imagen a video</option>
+              <option value="video_edit">Edición de video</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="categorySelect">Categoría visible</label>
+          <select id="categorySelect" disabled>
+            <option value="all">Todas las categorías</option>
+          </select>
+        </div>
+
+        <button class="primary-btn" id="refreshBtn" type="button">Consultar ahora</button>
+      </div>
+    </section>
+
+    <section class="status-panel" aria-live="polite" aria-atomic="true">
+      <span class="status-indicator" id="statusIndicator" aria-hidden="true"></span>
+      <div>
+        <p class="status-title" id="statusTitle">Preparando la consulta…</p>
+        <p class="status-copy" id="statusCopy">Se buscará la clasificación oficial más reciente disponible.</p>
+      </div>
+      <div class="dates">
+        <span>Consulta: <strong id="queryDate">—</strong></span>
+        <span>Publicación de Arena: <strong id="publishDate">—</strong></span>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="Herramientas de resultados">
+      <div class="field">
+        <label class="sr-only" for="searchInput">Buscar modelo, organización o categoría</label>
+        <input id="searchInput" type="search" placeholder="Buscar modelo, organización o categoría…" autocomplete="off" />
+      </div>
+      <div class="toolbar-actions">
+        <button class="secondary-btn" id="copyBtn" type="button">Copiar resumen</button>
+        <button class="secondary-btn" id="clearCacheBtn" type="button">Borrar copias guardadas</button>
+      </div>
+    </section>
+
+    <p class="summary" id="summaryText">Todavía no hay resultados cargados.</p>
+
+    <section class="results-grid" id="resultsGrid" aria-live="polite">
+      <div class="loading-state">
+        <div class="loader" aria-hidden="true"></div>
+        Cargando la clasificación inicial…
+      </div>
+    </section>
+
+    <aside class="footnote">
+      <strong>Cómo se interpreta:</strong> la posición, el puntaje, el intervalo de confianza y la cantidad de votos proceden del conjunto público de datos de Arena. La fecha de consulta corresponde a tu dispositivo; la fecha de publicación indica cuándo Arena publicó esa clasificación. Si la fuente no responde, la aplicación usa la última copia válida guardada en este navegador. En una primera visita sin conexión, solo está disponible una instantánea inicial del ranking general de Texto con control de estilo.
+    </aside>
+
+    <footer>
+      Fuente: Arena Leaderboard Dataset, publicado en Hugging Face. Esta aplicación no está afiliada a Arena Intelligence.
+    </footer>
+  </main>
+
+  <script>
+    "use strict";
+
+    const DATASET = "lmarena-ai/leaderboard-dataset";
+    const API_BASE = "https://datasets-server.huggingface.co";
+    const CACHE_PREFIX = "pulsoIA:arena:";
+    const FETCH_TIMEOUT_MS = 15000;
+    const PAGE_SIZE = 100;
+    const MAX_PAGES = 10;
+
+    const ARENA_LABELS = {
+      text_style_control: "Texto · con control de estilo",
+      text: "Texto · clasificación original",
+      vision_style_control: "Visión · con control de estilo",
+      vision: "Visión · clasificación original",
+      search_style_control: "Búsqueda web · con control de estilo",
+      search: "Búsqueda web · clasificación original",
+      document_style_control: "Documentos · con control de estilo",
+      document: "Documentos · clasificación original",
+      webdev: "Desarrollo web / código",
+      text_to_image: "Texto a imagen",
+      image_edit: "Edición de imágenes",
+      text_to_video: "Texto a video",
+      image_to_video: "Imagen a video",
+      video_edit: "Edición de video"
+    };
+
+    const CATEGORY_LABELS = {
+      overall: "General",
+      coding: "Programación",
+      math: "Matemática",
+      hard_prompts: "Consultas difíciles",
+      longer_query: "Consultas extensas",
+      creative_writing: "Escritura creativa",
+      instruction_following: "Seguimiento de instrucciones",
+      multi_turn: "Conversación de varios turnos",
+      english: "Inglés",
+      chinese: "Chino",
+      style_control: "Control de estilo"
+    };
+
+    // Respaldo integrado para que la pantalla inicial no quede vacía en una primera visita sin conexión.
+    // Corresponde al ranking general de Texto con control de estilo publicado el 25-06-2026.
+    const BOOTSTRAP_FALLBACK = {
+      config: "text_style_control",
+      fetchedAt: "2026-06-29T00:00:00-03:00",
+      publishDate: "2026-06-25",
+      rows: [
+        {
+          model_name: "claude-fable-5",
+          organization: "anthropic",
+          license: "Proprietary",
+          rating: 1508.162714,
+          rating_lower: 1498.907926,
+          rating_upper: 1517.417502,
+          variance: 22.296503,
+          vote_count: 4366,
+          rank: 1,
+          category: "overall",
+          leaderboard_publish_date: "2026-06-25"
+        },
+        {
+          model_name: "claude-opus-4-6-thinking",
+          organization: "anthropic",
+          license: "Proprietary",
+          rating: 1503.086115,
+          rating_lower: 1499.186668,
+          rating_upper: 1506.985563,
+          variance: 3.958312,
+          vote_count: 51769,
+          rank: 2,
+          category: "overall",
+          leaderboard_publish_date: "2026-06-25"
+        },
+        {
+          model_name: "claude-opus-4-7-thinking",
+          organization: "anthropic",
+          license: "Proprietary",
+          rating: 1502.307687,
+          rating_lower: 1497.815951,
+          rating_upper: 1506.799424,
+          variance: 5.252092,
+          vote_count: 38326,
+          rank: 3,
+          category: "overall",
+          leaderboard_publish_date: "2026-06-25"
+        }
+      ]
+    };
+
+    const state = {
+      config: "text_style_control",
+      rows: [],
+      source: "loading",
+      fetchedAt: null,
+      publishDate: null,
+      error: null
+    };
+
+    const els = {
+      arenaSelect: document.getElementById("arenaSelect"),
+      categorySelect: document.getElementById("categorySelect"),
+      refreshBtn: document.getElementById("refreshBtn"),
+      statusIndicator: document.getElementById("statusIndicator"),
+      statusTitle: document.getElementById("statusTitle"),
+      statusCopy: document.getElementById("statusCopy"),
+      queryDate: document.getElementById("queryDate"),
+      publishDate: document.getElementById("publishDate"),
+      searchInput: document.getElementById("searchInput"),
+      copyBtn: document.getElementById("copyBtn"),
+      clearCacheBtn: document.getElementById("clearCacheBtn"),
+      summaryText: document.getElementById("summaryText"),
+      resultsGrid: document.getElementById("resultsGrid")
+    };
+
+    const numberFormat = new Intl.NumberFormat("es-AR");
+    const scoreFormat = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 0 });
+    const dateTimeFormat = new Intl.DateTimeFormat("es-AR", {
+      dateStyle: "medium",
+      timeStyle: "short"
+    });
+    const dateOnlyFormat = new Intl.DateTimeFormat("es-AR", {
+      day: "2-digit",
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC"
+    });
+
+    function formatDateTime(value) {
+      if (!value) return "—";
+      const date = new Date(value);
+      return Number.isNaN(date.getTime()) ? "—" : dateTimeFormat.format(date);
+    }
+
+    function formatPublishDate(value) {
+      if (!value) return "—";
+      const date = new Date(`${value}T12:00:00Z`);
+      return Number.isNaN(date.getTime()) ? value : dateOnlyFormat.format(date);
+    }
+
+    function normalizeText(value) {
+      return String(value ?? "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
+    }
+
+    function prettyCategory(value) {
+      if (!value) return "Sin categoría";
+      if (CATEGORY_LABELS[value]) return CATEGORY_LABELS[value];
+      return value
+        .replace(/[_-]+/g, " ")
+        .replace(/\b\w/g, char => char.toUpperCase());
+    }
+
+    function confidenceMargin(row) {
+      const lower = Number(row.rating_lower);
+      const upper = Number(row.rating_upper);
+      if (!Number.isFinite(lower) || !Number.isFinite(upper)) return null;
+      return Math.abs(upper - lower) / 2;
+    }
+
+    function cacheKey(config) {
+      return `${CACHE_PREFIX}${config}`;
+    }
+
+    function saveCache(config, rows) {
+      const payload = {
+        config,
+        rows,
+        fetchedAt: new Date().toISOString(),
+        publishDate: latestPublishDate(rows)
+      };
+      try {
+        localStorage.setItem(cacheKey(config), JSON.stringify(payload));
+      } catch (error) {
+        console.warn("No se pudo guardar la copia local:", error);
+      }
+      return payload;
+    }
+
+    function loadCache(config) {
+      try {
+        const raw = localStorage.getItem(cacheKey(config));
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.rows) || parsed.rows.length === 0) return null;
+        return parsed;
+      } catch (error) {
+        console.warn("No se pudo leer la copia local:", error);
+        return null;
+      }
+    }
+
+    function latestPublishDate(rows) {
+      return rows
+        .map(row => row.leaderboard_publish_date)
+        .filter(Boolean)
+        .sort()
+        .at(-1) || null;
+    }
+
+    async function fetchJson(url, timeoutMs = FETCH_TIMEOUT_MS) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const response = await fetch(url, {
+          method: "GET",
+          headers: { "Accept": "application/json" },
+          cache: "no-store",
+          signal: controller.signal
+        });
+        if (!response.ok) {
+          throw new Error(`La fuente respondió con estado ${response.status}`);
+        }
+        return await response.json();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function fetchTopThree(config) {
+      const collected = [];
+
+      for (let page = 0; page < MAX_PAGES; page += 1) {
+        const params = new URLSearchParams({
+          dataset: DATASET,
+          config,
+          split: "latest",
+          where: '"rank"<=3',
+          offset: String(page * PAGE_SIZE),
+          length: String(PAGE_SIZE)
+        });
+
+        const payload = await fetchJson(`${API_BASE}/filter?${params.toString()}`);
+        if (!Array.isArray(payload.rows)) {
+          throw new Error("La respuesta oficial no contiene filas utilizables.");
+        }
+
+        const pageRows = payload.rows
+          .map(item => item && item.row)
+          .filter(row => row && Number(row.rank) <= 3);
+
+        collected.push(...pageRows);
+
+        if (payload.rows.length < PAGE_SIZE) break;
+      }
+
+      if (collected.length === 0) {
+        throw new Error("Arena no devolvió posiciones para esta modalidad.");
+      }
+
+      return collected
+        .filter((row, index, array) => {
+          const key = `${row.category}|${row.rank}|${row.model_name}`;
+          return index === array.findIndex(other => `${other.category}|${other.rank}|${other.model_name}` === key);
+        })
+        .sort((a, b) => {
+          const categoryCompare = String(a.category).localeCompare(String(b.category));
+          if (categoryCompare !== 0) return categoryCompare;
+          const rankCompare = Number(a.rank) - Number(b.rank);
+          if (rankCompare !== 0) return rankCompare;
+          return Number(b.rating) - Number(a.rating);
+        });
+    }
+
+    function setLoading(config) {
+      state.config = config;
+      state.source = "loading";
+      state.error = null;
+      els.refreshBtn.disabled = true;
+      els.statusIndicator.className = "status-indicator";
+      els.statusTitle.textContent = "Consultando la clasificación oficial…";
+      els.statusCopy.textContent = `Buscando los tres primeros puestos de ${ARENA_LABELS[config] || config}.`;
+      els.queryDate.textContent = dateTimeFormat.format(new Date());
+      els.publishDate.textContent = "—";
+      els.summaryText.textContent = "Procesando la respuesta de Arena…";
+      els.resultsGrid.innerHTML = `
+        <div class="loading-state">
+          <div class="loader" aria-hidden="true"></div>
+          Consultando las categorías y posiciones más recientes…
+        </div>`;
+    }
+
+    function applyData(payload, source, error = null) {
+      state.config = payload.config;
+      state.rows = payload.rows;
+      state.source = source;
+      state.fetchedAt = payload.fetchedAt || new Date().toISOString();
+      state.publishDate = payload.publishDate || latestPublishDate(payload.rows);
+      state.error = error;
+
+      els.queryDate.textContent = formatDateTime(state.fetchedAt);
+      els.publishDate.textContent = formatPublishDate(state.publishDate);
+
+      if (source === "live") {
+        els.statusIndicator.className = "status-indicator live";
+        els.statusTitle.textContent = "Datos oficiales obtenidos correctamente";
+        els.statusCopy.textContent = "La respuesta en vivo fue guardada como respaldo en este navegador.";
+      } else if (source === "cache") {
+        els.statusIndicator.className = "status-indicator cache";
+        els.statusTitle.textContent = "Fuente temporalmente no disponible"
+        els.statusCopy.textContent = `Se muestra la última copia válida guardada. Motivo: ${error || "fallo de conexión"}.`;
+      } else {
+        els.statusIndicator.className = "status-indicator cache";
+        els.statusTitle.textContent = "Mostrando la instantánea inicial de respaldo";
+        els.statusCopy.textContent = `No fue posible conectar con la fuente. Motivo: ${error || "fallo de conexión"}.`;
+      }
+
+      populateCategorySelect();
+      renderResults();
+      els.refreshBtn.disabled = false;
+    }
+
+    async function loadArena(config) {
+      setLoading(config);
+
+      try {
+        const rows = await fetchTopThree(config);
+        const payload = saveCache(config, rows);
+        applyData(payload, "live");
+      } catch (error) {
+        console.error(error);
+        const cached = loadCache(config);
+
+        if (cached) {
+          applyData(cached, "cache", readableError(error));
+          return;
+        }
+
+        if (config === BOOTSTRAP_FALLBACK.config) {
+          applyData(BOOTSTRAP_FALLBACK, "bootstrap", readableError(error));
+          return;
+        }
+
+        showNoFallback(error, config);
+      }
+    }
+
+    function readableError(error) {
+      if (error && error.name === "AbortError") return "la consulta superó el tiempo de espera";
+      return error && error.message ? error.message : "error de conexión desconocido";
+    }
+
+    function showNoFallback(error, config) {
+      state.rows = [];
+      state.source = "error";
+      state.error = readableError(error);
+      els.refreshBtn.disabled = false;
+      els.statusIndicator.className = "status-indicator error";
+      els.statusTitle.textContent = "No se pudo obtener la clasificación";
+      els.statusCopy.textContent = "Todavía no existe una copia guardada para esta modalidad en este navegador.";
+      els.queryDate.textContent = dateTimeFormat.format(new Date());
+      els.publishDate.textContent = "—";
+      els.categorySelect.innerHTML = '<option value="all">Todas las categorías</option>';
+      els.categorySelect.disabled = true;
+      els.summaryText.textContent = `Sin resultados disponibles para ${ARENA_LABELS[config] || config}.`;
+      els.resultsGrid.innerHTML = `
+        <div class="empty-state">
+          <strong>No hay una copia de respaldo disponible todavía.</strong><br />
+          Volvé a pulsar “Consultar ahora” cuando la conexión se haya restablecido. Después de la primera consulta exitosa, esta modalidad también quedará guardada.
+        </div>`;
+    }
+
+    function populateCategorySelect() {
+      const previous = els.categorySelect.value;
+      const categories = [...new Set(state.rows.map(row => row.category).filter(Boolean))]
+        .sort((a, b) => {
+          if (a === "overall") return -1;
+          if (b === "overall") return 1;
+          return prettyCategory(a).localeCompare(prettyCategory(b), "es");
+        });
+
+      els.categorySelect.innerHTML = '<option value="all">Todas las categorías</option>' +
+        categories.map(category => `<option value="${escapeHtml(category)}">${escapeHtml(prettyCategory(category))}</option>`).join("");
+
+      els.categorySelect.disabled = categories.length === 0;
+      els.categorySelect.value = categories.includes(previous) ? previous : "all";
+    }
+
+    function groupedVisibleRows() {
+      const selectedCategory = els.categorySelect.value;
+      const query = normalizeText(els.searchInput.value.trim());
+      const filtered = state.rows.filter(row => {
+        const categoryOk = selectedCategory === "all" || row.category === selectedCategory;
+        const haystack = normalizeText([
+          row.model_name,
+          row.organization,
+          row.license,
+          row.category,
+          prettyCategory(row.category)
+        ].join(" "));
+        const queryOk = !query || haystack.includes(query);
+        return categoryOk && queryOk;
+      });
+
+      return filtered.reduce((groups, row) => {
+        const category = row.category || "uncategorized";
+        if (!groups[category]) groups[category] = [];
+        groups[category].push(row);
+        return groups;
+      }, {});
+    }
+
+    function renderResults() {
+      const groups = groupedVisibleRows();
+      const entries = Object.entries(groups).sort(([a], [b]) => {
+        if (a === "overall") return -1;
+        if (b === "overall") return 1;
+        return prettyCategory(a).localeCompare(prettyCategory(b), "es");
+      });
+
+      const totalModels = entries.reduce((sum, [, rows]) => sum + rows.length, 0);
+      const sourceLabel = state.source === "live"
+        ? "datos en vivo"
+        : state.source === "cache"
+          ? "copia local"
+          : "respaldo inicial";
+
+      els.summaryText.textContent = entries.length
+        ? `${entries.length} ${entries.length === 1 ? "categoría" : "categorías"} y ${totalModels} ${totalModels === 1 ? "modelo" : "modelos"} visibles · ${sourceLabel}.`
+        : "No hay coincidencias con los filtros actuales.";
+
+      if (entries.length === 0) {
+        els.resultsGrid.innerHTML = '<div class="empty-state">No se encontraron modelos con los filtros actuales.</div>';
+        return;
+      }
+
+      els.resultsGrid.innerHTML = entries.map(([category, rows]) => {
+        const sortedRows = [...rows].sort((a, b) => Number(a.rank) - Number(b.rank) || Number(b.rating) - Number(a.rating));
+        const rankCounts = sortedRows.reduce((acc, row) => {
+          acc[row.rank] = (acc[row.rank] || 0) + 1;
+          return acc;
+        }, {});
+
+        return `
+          <article class="category-card">
+            <header class="category-head">
+              <h2>${escapeHtml(prettyCategory(category))}</h2>
+              <span class="category-count">${sortedRows.length} ${sortedRows.length === 1 ? "modelo" : "modelos"}</span>
+            </header>
+            <div class="model-list">
+              ${sortedRows.map(row => modelRowHtml(row, rankCounts[row.rank] > 1)).join("")}
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    function modelRowHtml(row, isTie) {
+      const rank = Number(row.rank);
+      const medal = rank === 1 ? "🥇" : rank === 2 ? "🥈" : "🥉";
+      const rankClass = rank === 2 ? "rank-2" : rank === 3 ? "rank-3" : "";
+      const margin = confidenceMargin(row);
+      const confidence = margin === null ? "s/d" : `±${scoreFormat.format(margin)}`;
+      const votes = Number.isFinite(Number(row.vote_count)) ? numberFormat.format(Number(row.vote_count)) : "s/d";
+      const score = Number.isFinite(Number(row.rating)) ? scoreFormat.format(Number(row.rating)) : "s/d";
+
+      return `
+        <div class="model-row">
+          <div class="rank-badge ${rankClass}" title="Puesto ${rank}${isTie ? ", compartido" : ""}">${medal}</div>
+          <div>
+            <p class="model-name">${escapeHtml(row.model_name || "Modelo sin nombre")}</p>
+            <p class="model-org">${escapeHtml(row.organization || "Organización no informada")}${isTie ? " · empate oficial" : ""}</p>
+            <div class="metrics">
+              <span class="metric">Puesto ${rank}</span>
+              <span class="metric">Puntaje ${score}</span>
+              <span class="metric">Confianza ${confidence}</span>
+              <span class="metric">${votes} votos</span>
+              <span class="metric">${escapeHtml(row.license || "Licencia no informada")}</span>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function buildTextSummary() {
+      const groups = groupedVisibleRows();
+      const lines = [
+        "PULSO IA · TOP 3 ARENA",
+        ARENA_LABELS[state.config] || state.config,
+        `Consulta: ${formatDateTime(state.fetchedAt)}`,
+        `Clasificación publicada por Arena: ${formatPublishDate(state.publishDate)}`,
+        ""
+      ];
+
+      Object.entries(groups)
+        .sort(([a], [b]) => a === "overall" ? -1 : b === "overall" ? 1 : prettyCategory(a).localeCompare(prettyCategory(b), "es"))
+        .forEach(([category, rows]) => {
+          lines.push(prettyCategory(category));
+          [...rows]
+            .sort((a, b) => Number(a.rank) - Number(b.rank) || Number(b.rating) - Number(a.rating))
+            .forEach(row => {
+              lines.push(`${row.rank}. ${row.model_name} · ${row.organization} · ${scoreFormat.format(Number(row.rating))} puntos · ${numberFormat.format(Number(row.vote_count))} votos`);
+            });
+          lines.push("");
+        });
+
+      lines.push("Fuente: Arena Leaderboard Dataset.");
+      return lines.join("\n");
+    }
+
+    async function copySummary() {
+      if (state.rows.length === 0) return;
+      const text = buildTextSummary();
+      try {
+        await navigator.clipboard.writeText(text);
+        const original = els.copyBtn.textContent;
+        els.copyBtn.textContent = "Resumen copiado";
+        setTimeout(() => { els.copyBtn.textContent = original; }, 1700);
+      } catch (error) {
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand("copy");
+        textarea.remove();
+      }
+    }
+
+    function clearSavedCopies() {
+      let removed = 0;
+      for (let index = localStorage.length - 1; index >= 0; index -= 1) {
+        const key = localStorage.key(index);
+        if (key && key.startsWith(CACHE_PREFIX)) {
+          localStorage.removeItem(key);
+          removed += 1;
+        }
+      }
+      els.clearCacheBtn.textContent = removed ? `${removed} copias borradas` : "No había copias";
+      setTimeout(() => { els.clearCacheBtn.textContent = "Borrar copias guardadas"; }, 1900);
+    }
+
+    els.refreshBtn.addEventListener("click", () => loadArena(els.arenaSelect.value));
+    els.arenaSelect.addEventListener("change", () => {
+      els.categorySelect.value = "all";
+      els.searchInput.value = "";
+      loadArena(els.arenaSelect.value);
+    });
+    els.categorySelect.addEventListener("change", renderResults);
+    els.searchInput.addEventListener("input", renderResults);
+    els.copyBtn.addEventListener("click", copySummary);
+    els.clearCacheBtn.addEventListener("click", clearSavedCopies);
+
+    loadArena(state.config);
+  </script>
+</body>
+</html>
